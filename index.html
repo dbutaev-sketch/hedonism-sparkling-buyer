@@ -1,0 +1,917 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hedonism · Закупка английского игристого — рабочее место закупщика</title>
+<style>
+  :root{
+    --bg:#0e0c0d; --card:#1b1719; --card2:#221d20;
+    --line:#332b2f; --gold:#c8a45c; --gold-soft:#e3c88a; --ink:#f3ece2;
+    --muted:#9a8f88; --green:#7fb069; --red:#d36b5a; --blue:#6f9fc4; --rose:#d98aa0;
+    --radius:14px; --shadow:0 10px 30px rgba(0,0,0,.45);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{background:radial-gradient(1200px 600px at 80% -10%, #241a1d 0%, var(--bg) 55%) fixed;color:var(--ink);font-family:"Georgia","Times New Roman",serif;-webkit-font-smoothing:antialiased;line-height:1.5}
+  .sans{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+  header.top{padding:24px 28px 16px;border-bottom:1px solid var(--line);display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:14px;background:linear-gradient(180deg,rgba(200,164,92,.06),transparent)}
+  .brand{display:flex;flex-direction:column;gap:4px}
+  .brand .logo{font-size:13px;letter-spacing:.42em;color:var(--gold);text-transform:uppercase;font-family:-apple-system,sans-serif;font-weight:600}
+  .brand h1{margin:0;font-size:24px;font-weight:600}
+  .brand .sub{color:var(--muted);font-size:13px;font-family:-apple-system,sans-serif}
+  .stats{display:flex;gap:20px;flex-wrap:wrap}
+  .stat{text-align:right}
+  .stat b{display:block;font-size:21px;color:var(--gold-soft);font-family:-apple-system,sans-serif}
+  .stat span{font-size:10.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.12em;font-family:-apple-system,sans-serif}
+
+  nav.tabs{display:flex;gap:2px;padding:0 18px;border-bottom:1px solid var(--line);overflow-x:auto;background:#120f11;position:sticky;top:0;z-index:30}
+  nav.tabs button{background:none;border:none;color:var(--muted);padding:14px 15px;cursor:pointer;font-family:-apple-system,sans-serif;font-size:13.5px;font-weight:500;white-space:nowrap;border-bottom:2px solid transparent;transition:.15s}
+  nav.tabs button:hover{color:var(--ink)}
+  nav.tabs button.active{color:var(--gold-soft);border-bottom-color:var(--gold)}
+  .cart-badge{display:inline-block;min-width:18px;padding:0 5px;margin-left:6px;background:var(--gold);color:#241a0d;border-radius:10px;font-size:11px;font-weight:700;text-align:center}
+
+  main{padding:24px 28px 90px;max-width:1280px;margin:0 auto}
+  .view{display:none;animation:fade .25s ease}
+  .view.active{display:block}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  h2.sec{font-size:20px;margin:0 0 4px;font-weight:600}
+  .lead{color:var(--muted);font-family:-apple-system,sans-serif;font-size:13.5px;margin:0 0 18px;max-width:820px}
+
+  .grid{display:grid;gap:16px}
+  .g2{grid-template-columns:repeat(auto-fill,minmax(330px,1fr))}
+  .g3{grid-template-columns:repeat(auto-fill,minmax(248px,1fr))}
+  .gwines{grid-template-columns:repeat(auto-fill,minmax(290px,1fr))}
+
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow);position:relative}
+  .card .region{font-family:-apple-system,sans-serif;font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:var(--gold);margin-bottom:3px}
+  .card h3{margin:0 0 6px;font-size:17px}
+  .notes{color:var(--muted);font-size:13px;font-family:-apple-system,sans-serif;margin-bottom:12px}
+  .spec{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:11px}
+  .chip{font-family:-apple-system,sans-serif;font-size:11.5px;background:#2a2326;border:1px solid var(--line);color:var(--gold-soft);padding:3px 9px;border-radius:20px}
+  .chip.style-white{color:var(--gold-soft)} .chip.style-rose{color:var(--rose);border-color:#4a2f38}
+
+  .metaline{margin-bottom:8px}
+  .pricebox{display:flex;gap:7px;align-items:baseline;margin-bottom:12px;font-family:-apple-system,sans-serif}
+  .pricebox .v.trade{font-size:27px;font-weight:700;color:var(--gold-soft);line-height:1}
+  .pricebox .l{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.09em}
+  .pricebox .rrp{margin-left:auto;font-size:12px;color:var(--muted)}
+  .pricebox .rrp b{color:var(--ink);font-weight:600}
+  .rec-star{color:var(--gold);font-size:12px;margin-left:5px}
+  .m-low{color:var(--muted)} .m-mid{color:var(--gold-soft)} .m-high{color:var(--green);font-weight:600}
+  .emptystate{grid-column:1/-1;text-align:center;color:var(--muted);font-family:-apple-system,sans-serif;font-size:13.5px;padding:46px 20px}
+  .emptystate .btn{margin-top:12px}
+  @keyframes tabpulse{0%{background:rgba(200,164,92,0)}30%{background:rgba(200,164,92,.28)}100%{background:rgba(200,164,92,0)}}
+  nav.tabs button.pulse{animation:tabpulse .8s ease}
+  /* scoring */
+  .scorechip{font-family:-apple-system,sans-serif;font-size:11.5px;font-weight:700;padding:2px 8px;border-radius:7px;display:inline-block;letter-spacing:.02em}
+  .scorechip.buy{background:rgba(127,176,105,.18);color:var(--green)}
+  .scorechip.consider{background:rgba(200,164,92,.18);color:var(--gold-soft)}
+  .scorechip.low{background:rgba(154,143,136,.16);color:var(--muted)}
+  .gscore{grid-template-columns:repeat(auto-fill,minmax(330px,1fr))}
+  .scard-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:4px}
+  .scard-score{text-align:right;font-family:-apple-system,sans-serif;flex-shrink:0}
+  .scard-score .big{font-size:30px;font-weight:700;line-height:1}
+  .scard-score .big.buy{color:var(--green)} .scard-score .big.consider{color:var(--gold-soft)} .scard-score .big.low{color:var(--muted)}
+  .scard-score .dec{font-size:10.5px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+  .rank{font-family:-apple-system,sans-serif;font-size:11px;color:var(--muted);font-weight:600}
+  .metrics{margin:12px 0 12px;font-family:-apple-system,sans-serif}
+  .mrow{display:grid;grid-template-columns:118px 1fr 26px;gap:9px;align-items:center;font-size:11.5px;margin-bottom:6px;color:var(--muted)}
+  .mbar{height:6px;background:#2a2326;border-radius:4px;overflow:hidden}
+  .mbar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--gold-soft));border-radius:4px}
+  .mrow .mval{text-align:right;color:var(--ink);font-variant-numeric:tabular-nums}
+  .weights{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px 20px}
+  .wctl{font-family:-apple-system,sans-serif}
+  .wctl .top{display:flex;justify-content:space-between;font-size:12.5px;margin-bottom:5px}
+  .wctl .top b{color:var(--gold-soft)}
+  .wctl input[type=range]{width:100%;accent-color:var(--gold);cursor:pointer}
+  .conf{font-size:10px;padding:1px 5px;border-radius:4px;font-family:-apple-system,sans-serif;vertical-align:middle}
+  .conf.c{background:rgba(127,176,105,.18);color:var(--green)} .conf.i{background:rgba(154,143,136,.18);color:var(--muted)}
+
+  .contactline{font-family:-apple-system,sans-serif;font-size:12.5px;display:flex;flex-direction:column;gap:4px;margin-bottom:12px;border-top:1px solid var(--line);padding-top:11px}
+  .contactline a{color:var(--blue);text-decoration:none}
+  .contactline a:hover{text-decoration:underline}
+  .contactline .k{color:var(--muted);display:inline-block;min-width:62px}
+
+  .btn{font-family:-apple-system,sans-serif;font-size:13px;font-weight:600;cursor:pointer;border-radius:9px;padding:9px 14px;border:1px solid var(--gold);background:linear-gradient(180deg,var(--gold-soft),var(--gold));color:#241a0d;transition:.15s;display:inline-flex;align-items:center;gap:7px;text-decoration:none}
+  .btn:hover{filter:brightness(1.08)}
+  .btn.ghost{background:none;color:var(--gold-soft);border-color:var(--line)}
+  .btn.ghost:hover{border-color:var(--gold)}
+  .btn.sm{padding:6px 11px;font-size:12px}
+  .btn.added{background:none;border-color:var(--green);color:var(--green)}
+  .btnrow{display:flex;gap:8px;flex-wrap:wrap}
+
+  /* filter bar */
+  .filterbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:18px;font-family:-apple-system,sans-serif}
+  .filterbar input,.filterbar select{background:#0f0c0e;border:1px solid var(--line);color:var(--ink);border-radius:8px;padding:8px 11px;font-size:13px;font-family:inherit}
+  .filterbar input{min-width:200px}
+  .filterbar input:focus,.filterbar select:focus{outline:none;border-color:var(--gold)}
+  .count-note{color:var(--muted);font-size:12.5px;font-family:-apple-system,sans-serif;margin-left:auto}
+
+  table{width:100%;border-collapse:collapse;font-family:-apple-system,sans-serif;font-size:13px}
+  table.cmp{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+  table.cmp th,table.cmp td{padding:10px 13px;text-align:left;border-bottom:1px solid var(--line)}
+  table.cmp thead th{background:#221c1f;color:var(--gold-soft);font-size:11px;text-transform:uppercase;letter-spacing:.07em;font-weight:600;cursor:pointer;user-select:none;position:sticky;top:49px}
+  table.cmp thead th.no-sort{cursor:default}
+  table.cmp tbody tr:hover{background:#201a1d}
+  table.cmp td .nm{font-weight:600;color:var(--ink)}
+  .num{font-variant-numeric:tabular-nums;text-align:right}
+  th.num{text-align:right}
+
+  .demobanner{background:linear-gradient(180deg,rgba(200,164,92,.10),rgba(200,164,92,.03));border:1px solid #4a3d2a;border-left:3px solid var(--gold);border-radius:var(--radius);padding:14px 18px;font-family:-apple-system,sans-serif;font-size:13px;color:var(--ink);margin-bottom:22px;display:flex;gap:13px;align-items:flex-start;line-height:1.55}
+  .demobanner .ico{font-size:19px;line-height:1}
+  .demobanner b{color:var(--gold-soft)}
+  .feat{display:flex;flex-direction:column}
+  .feat .fi{font-size:22px;margin-bottom:8px}
+  .feat h3{margin:0 0 5px;font-size:16px;font-family:-apple-system,sans-serif}
+  .feat p{margin:0 0 13px;color:var(--muted);font-size:12.5px;font-family:-apple-system,sans-serif;flex:1}
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow)}
+  .panel h3{margin:0 0 12px;font-size:16px;font-family:-apple-system,sans-serif}
+  ul.clean{font-family:-apple-system,sans-serif;font-size:13.5px;padding-left:18px;margin:0}
+  ul.clean li{margin-bottom:9px} ul.clean li b{color:var(--gold-soft)}
+  .kv{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-family:-apple-system,sans-serif;font-size:13px}
+  .kv .k{color:var(--muted)}
+
+  /* request */
+  .req-wrap{display:grid;grid-template-columns:360px 1fr;gap:20px}
+  @media(max-width:880px){.req-wrap{grid-template-columns:1fr}.req-form{position:static!important}}
+  .req-form{position:sticky;top:64px;align-self:start}
+  .field{margin-bottom:12px;font-family:-apple-system,sans-serif}
+  .field label{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin-bottom:5px}
+  .field input,.field select,.field textarea{width:100%;background:#0f0c0e;border:1px solid var(--line);color:var(--ink);border-radius:8px;padding:9px 11px;font-size:13.5px;font-family:-apple-system,sans-serif}
+  .field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--gold)}
+  .field textarea{min-height:60px;resize:vertical;line-height:1.5}
+  .seg{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;margin-bottom:12px}
+  .seg button{flex:1;background:#0f0c0e;border:none;color:var(--muted);padding:9px;font-family:-apple-system,sans-serif;font-size:12.5px;cursor:pointer;font-weight:600}
+  .seg button.on{background:var(--gold);color:#241a0d}
+  .preview{background:#0f0c0e;border:1px solid var(--line);border-radius:var(--radius);padding:18px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;white-space:pre-wrap;line-height:1.6;min-height:320px}
+  .preview .subj{color:var(--gold-soft);font-weight:600;border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:12px;display:block}
+  .sel-wines{font-family:-apple-system,sans-serif;font-size:12.5px;margin-bottom:12px}
+  .sel-wines .w{display:flex;justify-content:space-between;gap:8px;padding:5px 0;border-bottom:1px solid var(--line)}
+  .sel-wines .x{color:var(--red);cursor:pointer;font-weight:700}
+  .empty{color:var(--muted);font-style:italic;font-family:-apple-system,sans-serif;font-size:13px}
+
+  .tag{font-family:-apple-system,sans-serif;display:inline-block;font-size:10.5px;padding:2px 8px;border-radius:5px;letter-spacing:.04em;text-transform:uppercase;font-weight:600}
+  .tag.prod{background:rgba(200,164,92,.16);color:var(--gold-soft)}
+  .tag.dist{background:rgba(111,159,196,.16);color:var(--blue)}
+  .toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(80px);background:var(--gold);color:#241a0d;padding:11px 20px;border-radius:30px;font-family:-apple-system,sans-serif;font-weight:600;font-size:13px;box-shadow:var(--shadow);transition:.3s;z-index:100}
+  .toast.show{transform:translateX(-50%) translateY(0)}
+  .note{font-family:-apple-system,sans-serif;font-size:12px;color:var(--muted)}
+  footer{border-top:1px solid var(--line);padding:22px 28px;color:var(--muted);font-family:-apple-system,sans-serif;font-size:11.5px;max-width:1280px;margin:0 auto}
+  footer a{color:var(--blue);text-decoration:none}
+  a.plain{color:var(--blue);text-decoration:none} a.plain:hover{text-decoration:underline}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="brand">
+    <span class="logo">Hedonism Wines</span>
+    <h1>Закупка английского игристого вина</h1>
+    <span class="sub">Демо-прототип рабочего места закупщика · концепт для показа возможностей · июнь 2026</span>
+  </div>
+  <div class="stats">
+    <div class="stat"><b id="st-wines">41</b><span>вин (SKU)</span></div>
+    <div class="stat"><b id="st-prod">10</b><span>виноделен</span></div>
+    <div class="stat"><b id="st-dist">7</b><span>дистрибьюторов</span></div>
+  </div>
+</header>
+
+<nav class="tabs" id="tabs">
+  <button class="active" data-v="dash">Обзор</button>
+  <button data-v="wines">Каталог вин</button>
+  <button data-v="suppliers">Поставщики</button>
+  <button data-v="prices">Сравнение цен</button>
+  <button data-v="scoring">AI-скоринг</button>
+  <button data-v="contacts">Контакты</button>
+  <button data-v="request">Запрос <span class="cart-badge" id="cart-badge" style="display:none">0</span></button>
+  <button data-v="process">Процесс и право</button>
+  <button data-v="methodology">Методология</button>
+</nav>
+
+<main>
+
+<!-- DASH -->
+<section class="view active" id="v-dash">
+  <div class="demobanner">
+    <span class="ico">🧪</span>
+    <span><b>Это демо-прототип</b> — концепт того, как может выглядеть рабочее место закупщика английского игристого.
+    Данные для каталога собраны из открытых источников и аналитических отчётов.</span>
+  </div>
+
+  <h2 class="sec">Что показывает этот инструмент</h2>
+  <p class="lead">Идея: закупщик в одном месте находит позиции и поставщиков, сравнивает цены, прогоняет новинки через
+  прозрачный скоринг и готовит письмо-запрос — на демо-наборе из 41 позиции и 17 поставщиков.</p>
+
+  <div class="grid g3" style="margin-bottom:24px">
+    <div class="card feat"><div class="fi">🍾</div><h3>Каталог вин</h3><p>41 позиция с сортом, ABV, выдержкой, ценой RRP и trade-оценкой; фильтры по стилю, винодельне и цене.</p><button class="btn ghost sm" data-go="wines">Открыть каталог</button></div>
+    <div class="card feat"><div class="fi">🤝</div><h3>Поставщики и контакты</h3><p>17 виноделен и дистрибьюторов: email, телефоны, адреса, MOQ, сроки и условия оплаты — всё кликабельно.</p><button class="btn ghost sm" data-go="suppliers">Открыть поставщиков</button></div>
+    <div class="card feat"><div class="fi">💷</div><h3>Сравнение цен</h3><p>RRP / trade-оценка / маржа по всем позициям, сортировка по любому столбцу.</p><button class="btn ghost sm" data-go="prices">Открыть сравнение</button></div>
+    <div class="card feat"><div class="fi">📊</div><h3>AI-скоринг</h3><p>Оценка каждой позиции по 6 взвешенным метрикам → решение «закупить / рассмотреть». Веса меняются ползунками.</p><button class="btn ghost sm" data-go="scoring">Открыть скоринг</button></div>
+    <div class="card feat"><div class="fi">✉️</div><h3>Генератор запроса</h3><p>Письмо от лица закупщика (EN/RU) с выбранными винами — открывается готовым в почте или копируется.</p><button class="btn ghost sm" data-go="request">Открыть генератор</button></div>
+    <div class="card feat"><div class="fi">📐</div><h3>Методология</h3><p>Какие поля и источники нужны, как считается скоринг, пороги решений и пайплайн данных.</p><button class="btn ghost sm" data-go="methodology">Открыть методологию</button></div>
+  </div>
+
+  <div class="grid g2" style="margin-bottom:24px">
+    <div class="panel">
+      <h3>📊 Методология скоринга — кратко</h3>
+      <p class="note" style="margin:0 0 12px">Итог 0–100 = Σ (оценка метрики 0–10 × вес). Метрики выводятся эвристически из данных каталога — это прокси, которое уточняется реальными данными.</p>
+      <div class="kv">
+        <span class="k">Спрос / тренд</span><span>20%</span>
+        <span class="k">Качество / награды</span><span>20%</span>
+        <span class="k">Маржа</span><span>20%</span>
+        <span class="k">Скорость продаж</span><span>15%</span>
+        <span class="k">Бренд / история</span><span>15%</span>
+        <span class="k">Эксклюзивность</span><span>10%</span>
+      </div>
+      <p class="note" style="margin:12px 0 0">Пороги: <span class="scorechip buy">≥78</span> закупить · <span class="scorechip consider">60–77</span> рассмотреть · <span class="scorechip low">&lt;60</span> низкий приоритет.</p>
+    </div>
+    <div class="panel">
+      <h3>💷 Справочные ориентиры <span class="note">(требуют проверки)</span></h3>
+      <div class="kv">
+        <span class="k">Trade-оценка</span><span>RRP × 0.72 (≈ скидка 25–35%)</span>
+        <span class="k">Диапазон RRP</span><span id="dash-range">—</span>
+        <span class="k">MOQ</span><span>обычно 1 ящик (6 бут.)</span>
+        <span class="k">Сроки</span><span>склад 1–2 нед.; под заказ 2–4 нед.</span>
+        <span class="k">Оплата</span><span>предоплата (новый), далее 30–60 дн.</span>
+        <span class="k">Trade-прайс</span><span>ex-VAT; акциз учтён виноделом</span>
+        <span class="k">Розница</span><span>+20% НДС</span>
+      </div>
+    </div>
+  </div>
+
+  <h3 class="sans" style="font-size:15px;margin:0 0 10px;color:var(--gold-soft)">Поставщики по числу позиций <span class="note" style="font-weight:400">(в демо-наборе)</span></h3>
+  <div class="grid g3" id="dash-suppliers"></div>
+</section>
+
+<!-- WINES -->
+<section class="view" id="v-wines">
+  <h2 class="sec">Каталог вин</h2>
+  <p class="lead">41 позиция в демо-наборе. <span class="conf c">c</span> — цена подтверждена с сайта, <span class="conf i">i</span> — оценка (июнь 2026).
+  «В запрос» добавляет вино в письмо поставщику. «Стр.» — официальная страница товара (фото и актуальная цена).</p>
+  <div class="filterbar">
+    <input id="w-search" placeholder="Поиск: вино, сорт, винодельня…">
+    <select id="w-style"><option value="">Все стили</option></select>
+    <select id="w-prod"><option value="">Все винодельни</option></select>
+    <select id="w-sort">
+      <option value="prod">По винодельне</option>
+      <option value="score">По скору ↓</option>
+      <option value="rrp-asc">Цена ↑</option>
+      <option value="rrp-desc">Цена ↓</option>
+      <option value="name">По названию</option>
+    </select>
+    <span class="count-note" id="w-count"></span>
+  </div>
+  <div class="grid gwines" id="wines-grid"></div>
+</section>
+
+<!-- SUPPLIERS -->
+<section class="view" id="v-suppliers">
+  <h2 class="sec">Поставщики: контакты и оптовые условия</h2>
+  <p class="lead">10 виноделен (прямые закупки) и 7 дистрибьюторов. Все email/телефоны кликабельны. Trade-прайс
+  выдаётся по запросу после открытия аккаунта — кнопка «Запрос» формирует письмо.</p>
+  <div class="filterbar">
+    <select id="s-type"><option value="">Все типы</option><option value="Producer">Винодельни</option><option value="Distributor">Дистрибьюторы</option></select>
+    <span class="count-note" id="s-count"></span>
+  </div>
+  <div class="grid g2" id="suppliers-grid"></div>
+</section>
+
+<!-- PRICES -->
+<section class="view" id="v-prices">
+  <h2 class="sec">Сравнение цен (все позиции)</h2>
+  <p class="lead">Сортируйте по любому столбцу. Trade = оценка (RRP × 0.72). «Маржа» — потенциал розничной наценки к trade-цене (RRP / trade − 1). Клик по строке добавляет вино в запрос.</p>
+  <div class="filterbar">
+    <input id="p-search" placeholder="Поиск по таблице…">
+    <select id="p-style"><option value="">Все стили</option></select>
+    <span class="count-note" id="p-count"></span>
+  </div>
+  <table class="cmp" id="price-table">
+    <thead><tr>
+      <th data-k="producer">Винодельня</th>
+      <th data-k="name">Вино</th>
+      <th data-k="style">Стиль</th>
+      <th data-k="rrp" class="num">RRP, £</th>
+      <th data-k="trade" class="num">Trade ≈, £</th>
+      <th data-k="margin" class="num">Маржа</th>
+      <th data-k="score" class="num">Скор</th>
+      <th class="no-sort"></th>
+    </tr></thead>
+    <tbody></tbody>
+  </table>
+</section>
+
+<!-- SCORING -->
+<section class="view" id="v-scoring">
+  <h2 class="sec">AI-скоринг закупки</h2>
+  <p class="lead">Каждая позиция оценивается по 6 взвешенным метрикам (спрос, качество/награды, маржа, скорость, бренд, эксклюзивность) → итоговый индекс 0–100 и решение.
+  Оценки метрик выводятся эвристически из данных каталога (цена, выдержка на осадке, стиль, репутация винодельни) — это прокси, который уточняется реальными данными о продажах и наградах. Подробнее — на вкладке «Методология».</p>
+
+  <div class="panel" style="margin-bottom:18px">
+    <h3>⚖️ Веса метрик <span class="note" id="w-sum"></span></h3>
+    <div class="weights" id="weights"></div>
+    <div class="btnrow" style="margin-top:14px">
+      <button class="btn ghost sm" id="w-reset-weights">Сбросить веса</button>
+      <span class="note" style="align-self:center">Двигайте ползунки — рейтинг и баллы на всех вкладках пересчитаются.</span>
+    </div>
+  </div>
+
+  <div class="filterbar">
+    <input id="sc-search" placeholder="Поиск по позиции…">
+    <select id="sc-band"><option value="">Все решения</option><option value="buy">🟢 Закупить</option><option value="consider">🟡 Рассмотреть</option><option value="low">⚪ Низкий приоритет</option></select>
+    <span class="count-note" id="sc-count"></span>
+  </div>
+  <div class="grid gscore" id="scoring-grid"></div>
+</section>
+
+<!-- CONTACTS -->
+<section class="view" id="v-contacts">
+  <h2 class="sec">Справочник контактов</h2>
+  <p class="lead">Все способы связи в одной таблице. Email и телефоны кликабельны.</p>
+  <table class="cmp" id="contacts-table">
+    <thead><tr><th>Компания</th><th>Тип</th><th>Email (trade)</th><th>Телефон</th><th>Сайт</th><th class="no-sort"></th></tr></thead>
+    <tbody></tbody>
+  </table>
+</section>
+
+<!-- REQUEST -->
+<section class="view" id="v-request">
+  <h2 class="sec">Запрос поставщику</h2>
+  <p class="lead">Письмо от имени закупщика Hedonism (Mayfair, London). Добавьте вина из каталога — они попадут в текст.
+  «Открыть в почте» создаёт готовый mailto; «Копировать» — текст в буфер.</p>
+  <div class="req-wrap">
+    <div class="req-form">
+      <div class="seg" id="lang-seg"><button class="on" data-lang="en">English</button><button data-lang="ru">Русский</button></div>
+      <div class="field"><label>Поставщик</label><select id="r-supplier"></select></div>
+      <div class="field"><label>Выбранные вина <span class="note" id="r-wcount"></span></label>
+        <div class="sel-wines" id="r-selwines"></div></div>
+      <div class="field"><label>Ваше имя</label><input id="r-name" placeholder="Имя Фамилия"></div>
+      <div class="field"><label>Должность</label><input id="r-role" value="Buyer, Hedonism Wines"></div>
+      <div class="field"><label>Телефон для ответа</label><input id="r-phone" placeholder="+44 …"></div>
+      <div class="field"><label>Email для ответа</label><input id="r-back" placeholder="name@hedonism.co.uk"></div>
+      <div class="field"><label>Доп. вопросы (по строке)</label><textarea id="r-extra"></textarea></div>
+      <div class="btnrow">
+        <a class="btn" id="r-open" href="#">✉ Открыть в почте</a>
+        <button class="btn ghost" id="r-copy">⧉ Копировать</button>
+        <button class="btn ghost sm" id="r-clear">Очистить вина</button>
+      </div>
+    </div>
+    <div>
+      <div class="preview" id="r-preview"></div>
+      <p class="note" style="margin-top:10px">Кому: <b id="r-to" style="color:var(--gold-soft)"></b> · <span id="r-tel"></span></p>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="view" id="v-process">
+  <h2 class="sec">Процесс закупки и регуляторика (UK)</h2>
+  <div class="grid g2">
+    <div class="panel"><h3>🪜 Шаги старта</h3><ul class="clean">
+      <li><b>1. Запрос.</b> Представить Hedonism (fine-wine, Mayfair), интерес к SKU, объём и территорию (UK / W1).</li>
+      <li><b>2. Вопросы.</b> Trade-прайс ex-VAT, MOQ и конфигурация ящика, скидки за объём/mixed-case, условия оплаты и кредита, сроки и наличие, сертификаты (AWRS, organic/vegan).</li>
+      <li><b>3. Образцы.</b> Пробная партия / образцы перед крупным заказом.</li>
+      <li><b>4. Аккаунт и договор.</b> Открытие trade-аккаунта, инвойс, оплата, логистика.</li>
+    </ul></div>
+    <div class="panel"><h3>⚖️ Юридические моменты</h3><ul class="clean">
+      <li><b>AWRS.</b> Регистрация HMRC обязательна для оптовой торговли алкоголем.</li>
+      <li><b>Розничная лицензия.</b> Нужна для доставки конечному потребителю.</li>
+      <li><b>Маркировка.</b> Импортное вино — адрес импортёра UK; для английских виноделен неактуально.</li>
+      <li><b>Акциз.</b> На игристое учтён производителем; розница включает 20% НДС.</li>
+      <li><b>Trade-прайсы.</b> Как правило выдаются по запросу после открытия аккаунта.</li>
+    </ul></div>
+  </div>
+  <div class="panel" style="margin-top:16px"><h3>📰 Каналы новинок</h3><ul class="clean">
+    <li><b>Рассылки/СМИ:</b> WineGB trade-newsletter, Decanter, Harpers, The Buyer, блог «Grape Press».</li>
+    <li><b>Выставки:</b> WineGB National Tasting, London Wine Fair, English Wine Week (конец июня).</li>
+    <li><b>B2B:</b> порталы WineGB, Majestic Commercial, marketplaces (JancisRobinson.com).</li>
+  </ul></div>
+</section>
+
+<!-- METHODOLOGY -->
+<section class="view" id="v-methodology">
+  <h2 class="sec">Методология AI-скоринга</h2>
+  <p class="lead">Как формируется оценка каждой позиции, какие данные используются и откуда их брать. Фреймворк даёт закупщику
+  быстрый обоснованный рейтинг новинок без необходимости лично дегустировать каждую. Рынок английского игристого растёт
+  (+187% к 2018 по игристым, средний балл критиков 90.6) — скорость отбора становится конкурентным преимуществом.</p>
+
+  <div class="grid g2" style="margin-bottom:16px">
+    <div class="panel">
+      <h3>🎯 Взвешенные метрики</h3>
+      <ul class="clean">
+        <li><b>Спрос и тренд (20%)</b> — популярность категории/региона, медийность. Высоко: рост продаж, упоминания в СМИ. Низко: нишевые стили без истории. <span class="note">Источник: WSTA, WineGB, рыночные отчёты.</span></li>
+        <li><b>Качество: награды и критика (20%)</b> — медали (DWWA, IWSC) и баллы критиков (WS, RP, JR). Золото + 95 баллов → 10; бронза/85+ → 5. <span class="note">Источник: Decanter DWWA, IWSC, пресс-релизы виноделен.</span></li>
+        <li><b>Маржа (20%)</b> — соотношение розничной и закупочной цены. Премиальные локальные вина дают высокую маржу; супермаркет-бренды — низкую. <span class="note">Источник: прайс-листы, Hedonism, Wine-Searcher.</span></li>
+        <li><b>Скорость продаж (15%)</b> — ликвидность, динамика поступлений, «sold out». <span class="note">Источник: остатки ритейлеров, Nielsen, торговые напоминания.</span></li>
+        <li><b>Бренд и история (15%)</b> — узнаваемость, наследие, сторителлинг, коллаборации (Royal Ascot, English Cricket). <span class="note">Источник: пресс-релизы, Harpers, Guardian.</span></li>
+        <li><b>Эксклюзивность (10%)</b> — лимитированность, single-vineyard, эксклюзивные права. <span class="note">Источник: анонсы релизов, соцсети.</span></li>
+      </ul>
+    </div>
+    <div class="panel">
+      <h3>📊 Шкала и пороги решений</h3>
+      <div class="kv" style="margin-bottom:14px">
+        <span class="k"><span class="scorechip buy">≥ 78</span></span><span>🟢 <b>Закупить</b> — высокая вероятность спроса и рентабельности</span>
+        <span class="k"><span class="scorechip consider">60–77</span></span><span>🟡 <b>Рассмотреть</b> — пробная партия / дегустация</span>
+        <span class="k"><span class="scorechip low">&lt; 60</span></span><span>⚪ <b>Низкий приоритет</b> — отложить / архивировать</span>
+      </div>
+      <p class="note" style="margin:0">Итог = Σ (оценка метрики 0–10 × вес) / 10. Веса можно менять на вкладке «AI-скоринг» — рейтинг пересчитывается в реальном времени.</p>
+      <h3 style="margin-top:18px">🔁 Пайплайн</h3>
+      <p class="note" style="margin:0">Источники (производители · ассоциации · конкурсы · ритейлеры) → консолидированная таблица SKU → AI-скоринг → решение (заказ / архив).</p>
+    </div>
+  </div>
+
+  <div class="panel" style="margin-bottom:16px">
+    <h3>🔎 Прозрачность: как этот инструмент считает метрики</h3>
+    <p class="note" style="margin:0 0 10px">Детальных данных о продажах и наградах по каждому SKU в этом демо-наборе нет, поэтому метрики выводятся из доступных полей как прокси (с возможными неточностями). Для боевого скоринга их заменяют реальными данными (Nielsen, результаты DWWA/IWSC, остатки):</p>
+    <ul class="clean">
+      <li><b>Качество</b> ← выдержка на осадке (мес.) + награды в профиле винодельни + престиж-тир по цене.</li>
+      <li><b>Бренд</b> ← репутационный тир винодельни (Nyetimber/Chapel Down/Gusbourne/Ridgeview/Hambledon — высший).</li>
+      <li><b>Спрос</b> ← «горячая» категория (база) + популярность стиля (Brut NV/Rosé) + приоритетность винодельни.</li>
+      <li><b>Маржа</b> ← абсолютная денежная маржа на бутылку (прокси по цене; trade-цена в каталоге = RRP × 0.72 для всех, поэтому % одинаков — нужна реальная trade-цена).</li>
+      <li><b>Скорость</b> ← ценовой сегмент (доступные NV/Rosé оборачиваются быстрее; ультра-престиж — медленнее, аллокации).</li>
+      <li><b>Эксклюзивность</b> ← ценовой тир + ключевые слова (single-vineyard, prestige, limited, late-disgorged, collectible).</li>
+    </ul>
+  </div>
+
+  <div class="panel" style="margin-bottom:16px">
+    <h3>🗂️ Поля данных по каждому SKU</h3>
+    <table class="cmp"><thead><tr><th>Поле</th><th>Описание</th><th>Источник</th></tr></thead><tbody>
+      <tr><td class="nm">Цена ex-cellar</td><td>Цена производителя (без НДС)</td><td>Сайт винодельни / Hedonism (ex-VAT)</td></tr>
+      <tr><td class="nm">Оптовая цена</td><td>Цена дистрибьютора (нетто)</td><td>Прайс-листы Hallgarten, Liberty; trade-рассылки</td></tr>
+      <tr><td class="nm">Розничная цена</td><td>Цена в магазине</td><td>Hedonism, Berry Bros, Wine-Searcher</td></tr>
+      <tr><td class="nm">Винтаж</td><td>Год урожая</td><td>Этикетка, сайт, WineGB, Wine-Searcher</td></tr>
+      <tr><td class="nm">Метод</td><td>Вторичное брожение</td><td>Сайт винодельни (обычно méthode champenoise)</td></tr>
+      <tr><td class="nm">Выдержка на осадке</td><td>Месяцы «на дрожжах»</td><td>Тех. описание / лейбл</td></tr>
+      <tr><td class="nm">Доза</td><td>Остаточный сахар (Brut/Extra Brut…)</td><td>Этикетка / спецификация</td></tr>
+      <tr><td class="nm">Награды</td><td>Медали и трофеи</td><td>DWWA, IWSC, CSWWC, блоги виноделен</td></tr>
+      <tr><td class="nm">Оценки критиков</td><td>Баллы WS/RP/JR и др.</td><td>Wine-Searcher, Vivino, пресс-релизы</td></tr>
+      <tr><td class="nm">Объём производства</td><td>Бутылки / гектары</td><td>Пресс-релизы, страницы «о компании»</td></tr>
+      <tr><td class="nm">Эксклюзивность</td><td>Лимитированность, дистрибуция</td><td>Анонсы релизов, партнёрства</td></tr>
+      <tr><td class="nm">Контакты</td><td>Менеджеры и импортёры</td><td>Сайт винодельни, LinkedIn, WSTA/Harpers</td></tr>
+    </tbody></table>
+  </div>
+
+  <div class="grid g2">
+    <div class="panel"><h3>📡 Мониторинг в реальном времени</h3><ul class="clean">
+      <li><b>API/инвентаризация:</b> InVintory (1,5 млн этикеток + учёт запасов), API ритейлеров.</li>
+      <li><b>Trade-порталы:</b> Berry Bros, Majestic, Hallgarten & Novum, Liberty, Bibendum.</li>
+      <li><b>Web-scraping/RSS:</b> страницы «новые поступления» Hedonism и дистрибьюторов.</li>
+      <li><b>Рассылки и соцсети:</b> trade-newsletters, #EnglishSparkling, страницы виноделен.</li>
+      <li><b>Выставки:</b> Decanter Fine Wine Encounter, London Wine Fair, English Wine Week.</li>
+    </ul></div>
+    <div class="panel"><h3>📚 Источники и исследования</h3><ul class="clean">
+      <li><b>Ассоциации:</b> WineGB, WSTA («Wine &amp; Spirits — In Focus», 1000+ виноградников, 75% — игристое).</li>
+      <li><b>Конкурсы:</b> Decanter DWWA (188 медалей UK-игристому в 2025), IWSC, CSWWC.</li>
+      <li><b>Рынок:</b> IMARC, Euromonitor, Knight Frank, Nielsen (доля игристых ~28,7%, CAGR 4,8%).</li>
+      <li><b>СМИ:</b> Decanter, Drinks Business, Harpers, Guardian (Chapel Down +19%).</li>
+      <li><b>Образование:</b> WSET «The rise of English sparkling wine».</li>
+    </ul></div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <b>Демо-прототип</b> — независимый концепт, не официальный ресурс Hedonism.
+  Каталог (17 поставщиков, 41 SKU, июнь 2026) собран из открытых источников и аналитических отчётов.
+  Цены <b>RRP</b> с пометкой «i» — оценочные; trade-цены = RRP × 0.72 и требуют подтверждения у поставщика.
+  AWRS / лицензирование — по правилам <a href="https://www.gov.uk/government/collections/alcohol-wholesaler-registration-scheme" target="_blank">HMRC</a>.
+  Письма — черновики, ничего не отправлено.
+</footer>
+
+<div class="toast" id="toast">Скопировано</div>
+
+<script src="data.js"></script>
+<script>
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)], ce=(t,c)=>{const e=document.createElement(t);if(c)e.className=c;return e;};
+const D=window.CATALOG, SUP=D.suppliers, WINES=D.wines;
+const byId=id=>SUP.find(s=>s.id===id);
+const esc=s=>(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const host=u=>{try{return new URL(u).hostname.replace(/^www\./,'')}catch(e){return u}};
+const mailLink=e=>e?`<a href="mailto:${e}">${e}</a>`:'<span class="note">по запросу</span>';
+const telLink=p=>p?`<a href="tel:${p.replace(/[^+\d]/g,'')}">${p}</a>`:'<span class="note">—</span>';
+const webLink=u=>u?`<a href="${u}" target="_blank">${host(u)}</a>`:'<span class="note">—</span>';
+const styleClass=st=>/rose/i.test(st)?'style-rose':'style-white';
+/* priority suppliers to start with */
+const REC=new Set(['nyetimber','gusbourne','hattingley','ridgeview','chapeldown','grapebritannia','liberty']);
+const recStar=id=>REC.has(id)?'<span class="rec-star" title="Часто упоминается в источниках (демо-пометка)">★</span>':'';
+
+/* selected wines (enquiry cart) */
+let cart=[]; // wine ids
+const inCart=id=>cart.includes(id);
+function pulseRequestTab(){const t=$('#tabs button[data-v="request"]');t.classList.remove('pulse');void t.offsetWidth;t.classList.add('pulse');}
+
+/* ---- header stats ---- */
+$("#st-wines").textContent=WINES.length;
+$("#st-prod").textContent=SUP.filter(s=>s.type==='Producer').length;
+$("#st-dist").textContent=SUP.filter(s=>s.type==='Distributor').length;
+const rrps=WINES.map(w=>w.retail_rrp_gbp).filter(Boolean);
+$("#dash-range").textContent=`£${Math.min(...rrps)} – £${Math.max(...rrps)}`;
+
+/* ---- DASH supplier tiles ---- */
+const dsup=$("#dash-suppliers");
+SUP.map(s=>({...s,n:WINES.filter(w=>w.producer_id===s.id).length}))
+   .sort((a,b)=>b.n-a.n)
+   .forEach(s=>{
+  const c=ce('div','card');
+  c.innerHTML=`<div class="region">${s.type==='Producer'?'Винодельня':'Дистрибьютор'}${recStar(s.id)}</div>
+    <h3>${esc(s.name)}</h3>
+    <div class="spec"><span class="chip">${s.n?s.n+' SKU':'портфель'}</span><span class="chip">${esc(s.region)}</span></div>
+    <div class="notes">${esc(s.notes||'')}</div>
+    <button class="btn ghost sm" data-go-supplier="${s.id}">Открыть</button>`;
+  dsup.appendChild(c);
+});
+
+/* ---- WINES catalog ---- */
+const styles=[...new Set(WINES.map(w=>w.style))].sort();
+const prods=SUP.filter(s=>WINES.some(w=>w.producer_id===s.id)).map(s=>({id:s.id,name:s.name}));
+styles.forEach(s=>{['#w-style','#p-style'].forEach(sel=>{const o=ce('option');o.value=s;o.textContent=s;$(sel).appendChild(o);});});
+prods.forEach(p=>{const o=ce('option');o.value=p.id;o.textContent=p.name;$("#w-prod").appendChild(o);});
+
+function wineCard(w){
+  const c=ce('div','card');
+  const trade=w.trade_estimate_gbp, rrp=w.retail_rrp_gbp;
+  c.innerHTML=`
+    <div class="region">${esc(w.producer)} · ${esc(w.region)}${recStar(w.producer_id)}</div>
+    <h3>${esc(w.name)}</h3>
+    <div class="spec">
+      <span class="chip ${styleClass(w.style)}">${esc(w.style)}</span>
+      <span class="chip">${w.vintage}</span>
+      ${scoreChip(w)}
+    </div>
+    <div class="note metaline">${w.abv_pct}% · ${esc(w.dosage)} · осадок ${esc(w.lees_ageing)} · ${esc(w.grapes)}</div>
+    <div class="notes">${esc(w.description)}</div>
+    <div class="pricebox">
+      <span class="v trade">≈ £${trade}</span><span class="l">trade&nbsp;≈</span>
+      <span class="rrp">RRP <b>£${rrp}</b> <span class="conf ${w.price_confidence}">${w.price_confidence}</span></span>
+    </div>
+    <div class="btnrow">
+      <button class="btn sm cart-btn ${inCart(w.id)?'added':''}" data-cart="${w.id}">${inCart(w.id)?'✓ В запросе':'＋ В запрос'}</button>
+      <a class="btn ghost sm" href="${w.product_url}" target="_blank">Стр. ↗</a>
+    </div>`;
+  return c;
+}
+function renderWines(){
+  const q=$("#w-search").value.toLowerCase().trim(), st=$("#w-style").value, pr=$("#w-prod").value, sort=$("#w-sort").value;
+  let list=WINES.filter(w=>{
+    if(st&&w.style!==st)return false;
+    if(pr&&w.producer_id!==pr)return false;
+    if(q&&!(`${w.name} ${w.producer} ${w.grapes} ${w.style}`.toLowerCase().includes(q)))return false;
+    return true;
+  });
+  if(sort==='score')list.sort((a,b)=>computeScore(b).total-computeScore(a).total);
+  else if(sort==='rrp-asc')list.sort((a,b)=>a.retail_rrp_gbp-b.retail_rrp_gbp);
+  else if(sort==='rrp-desc')list.sort((a,b)=>b.retail_rrp_gbp-a.retail_rrp_gbp);
+  else if(sort==='name')list.sort((a,b)=>a.name.localeCompare(b.name));
+  else list.sort((a,b)=>a.producer.localeCompare(b.producer)||b.retail_rrp_gbp-a.retail_rrp_gbp);
+  const g=$("#wines-grid");g.innerHTML='';
+  if(!list.length){
+    g.innerHTML='<div class="emptystate">Ничего не найдено по текущим фильтрам.<br><button class="btn ghost sm" id="w-reset">Сбросить фильтры</button></div>';
+    $("#w-reset").onclick=()=>{$("#w-search").value='';$("#w-style").value='';$("#w-prod").value='';renderWines();};
+  } else list.forEach(w=>g.appendChild(wineCard(w)));
+  $("#w-count").textContent=`${list.length} из ${WINES.length}`;
+}
+['#w-search','#w-style','#w-prod','#w-sort'].forEach(id=>$(id).addEventListener('input',renderWines));
+
+/* ---- SUPPLIERS ---- */
+function supplierCard(s){
+  const c=ce('div','card');
+  const wn=WINES.filter(w=>w.producer_id===s.id).length;
+  const fd=s.free_delivery_threshold_gbp;
+  const fdTxt=fd===0?'бесплатная доставка по UK':(fd?`бесплатно от £${fd}`:'');
+  c.innerHTML=`
+    <div class="region">${s.type==='Producer'?'Винодельня':'Дистрибьютор'}${wn?` · ${wn} SKU`:''}${recStar(s.id)}</div>
+    <h3>${esc(s.name)}</h3>
+    <div class="notes">${esc(s.notes||'')}</div>
+    <div class="spec">
+      <span class="chip">MOQ: ${esc(s.moq)}</span>
+      <span class="chip">${esc(s.lead_time)}</span>
+      ${fdTxt?`<span class="chip">${fdTxt}</span>`:''}
+    </div>
+    <div class="contactline">
+      <span><span class="k">Email</span> ${mailLink(s.trade_email)}</span>
+      <span><span class="k">Телефон</span> ${telLink(s.phone)}${s.alt_phone?' · '+telLink(s.alt_phone):''}</span>
+      <span><span class="k">Сайт</span> ${webLink(s.website)}</span>
+      <span><span class="k">Адрес</span> <span class="note">${esc(s.address)}</span></span>
+      <span><span class="k">Оплата</span> <span class="note">${esc(s.payment)}</span></span>
+      <span><span class="k">Маршрут</span> <span class="note">${esc(s.trade_route)}</span></span>
+    </div>
+    <div class="btnrow">
+      <button class="btn sm" data-req="${s.id}">✉ Запрос</button>
+      ${s.phone?`<a class="btn ghost sm" href="tel:${s.phone.replace(/[^+\d]/g,'')}">☎ Позвонить</a>`:''}
+    </div>`;
+  return c;
+}
+function renderSuppliers(){
+  const t=$("#s-type").value;
+  const list=SUP.filter(s=>!t||s.type===t);
+  const g=$("#suppliers-grid");g.innerHTML='';
+  list.sort((a,b)=>a.type.localeCompare(b.type)||a.name.localeCompare(b.name)).forEach(s=>g.appendChild(supplierCard(s)));
+  $("#s-count").textContent=`${list.length} поставщиков`;
+}
+$("#s-type").addEventListener('change',renderSuppliers);
+
+/* ---- PRICES table ---- */
+let pSort={k:'producer',dir:1};
+function priceRows(){
+  const q=$("#p-search").value.toLowerCase().trim(), st=$("#p-style").value;
+  let list=WINES.filter(w=>{
+    if(st&&w.style!==st)return false;
+    if(q&&!(`${w.name} ${w.producer} ${w.style}`.toLowerCase().includes(q)))return false;
+    return true;
+  }).map(w=>({...w,rrp:w.retail_rrp_gbp,trade:w.trade_estimate_gbp,margin:w.retail_rrp_gbp/w.trade_estimate_gbp-1,score:computeScore(w).total}));
+  const k=pSort.k,d=pSort.dir;
+  list.sort((a,b)=>{let x=a[k],y=b[k];if(typeof x==='string'){return x.localeCompare(y)*d}return (x-y)*d;});
+  return list;
+}
+function renderPrices(){
+  const tb=$("#price-table tbody");tb.innerHTML='';
+  const list=priceRows();
+  if(!list.length){
+    tb.innerHTML='<tr><td colspan="8" class="emptystate">Ничего не найдено по текущим фильтрам.</td></tr>';
+    $("#p-count").textContent='0 позиций';return;
+  }
+  list.forEach(w=>{
+    const mc=w.margin<0.30?'m-low':w.margin<0.45?'m-mid':'m-high';
+    const sc=computeScore(w);
+    const tr=ce('tr');
+    tr.innerHTML=`<td>${esc(w.producer)}</td><td class="nm">${esc(w.name)}</td>
+      <td>${esc(w.style)}</td>
+      <td class="num">${w.rrp} <span class="conf ${w.price_confidence}">${w.price_confidence}</span></td>
+      <td class="num">${w.trade}</td>
+      <td class="num ${mc}">+${Math.round(w.margin*100)}%</td>
+      <td class="num"><span class="scorechip ${sc.band}">${sc.total}</span></td>
+      <td class="num"><button class="btn ghost sm cart-btn ${inCart(w.id)?'added':''}" data-cart="${w.id}">${inCart(w.id)?'✓':'＋'}</button></td>`;
+    tb.appendChild(tr);
+  });
+  $("#p-count").textContent=`${list.length} позиций`;
+}
+$$("#price-table thead th").forEach(th=>{
+  if(th.classList.contains('no-sort'))return;
+  th.onclick=()=>{const k=th.dataset.k;pSort.dir=(pSort.k===k)?-pSort.dir:1;pSort.k=k;renderPrices();};
+});
+['#p-search','#p-style'].forEach(id=>$(id).addEventListener('input',renderPrices));
+
+/* ---- CONTACTS ---- */
+function renderContacts(){
+  const tb=$("#contacts-table tbody");tb.innerHTML='';
+  SUP.slice().sort((a,b)=>a.type.localeCompare(b.type)||a.name.localeCompare(b.name)).forEach(s=>{
+    const tr=ce('tr');
+    tr.innerHTML=`<td><span class="nm">${esc(s.name)}</span></td>
+      <td><span class="tag ${s.type==='Producer'?'prod':'dist'}">${s.type==='Producer'?'Винодельня':'Дистрибьютор'}</span></td>
+      <td>${mailLink(s.trade_email)}</td><td>${telLink(s.phone)}</td><td>${webLink(s.website)}</td>
+      <td><button class="btn ghost sm" data-req="${s.id}">Запрос</button></td>`;
+    tb.appendChild(tr);
+  });
+}
+
+/* ---- REQUEST generator ---- */
+let lang='en';
+SUP.forEach(s=>{const o=ce('option');o.value=s.id;o.textContent=`${s.name} (${s.type==='Producer'?'винодельня':'дистрибьютор'})`;$("#r-supplier").appendChild(o);});
+const curSup=()=>byId($("#r-supplier").value);
+
+function letter(){
+  const s=curSup();
+  const name=$("#r-name").value.trim()||'[Your name]';
+  const role=$("#r-role").value.trim()||'Buyer, Hedonism Wines';
+  const phone=$("#r-phone").value.trim()||'[your phone]';
+  const back=$("#r-back").value.trim()||'[your email]';
+  const extra=$("#r-extra").value.trim().split('\n').map(x=>x.trim()).filter(Boolean);
+  const isDist=s.type==='Distributor';
+  // For producers, only their own wines are relevant; for distributors, any selected wine.
+  const relevant = isDist ? cart.map(id=>WINES.find(w=>w.id===id)).filter(Boolean)
+                          : cart.map(id=>WINES.find(w=>w.id===id)).filter(w=>w&&w.producer_id===s.id);
+  let subj, body;
+
+  if(lang==='en'){
+    const wn = relevant.length
+      ? `\n\nWe are particularly interested in:\n`+relevant.map(w=>`  - ${w.producer} ${w.name} (${w.style}${w.vintage&&w.vintage!=='NV'?', '+w.vintage:''})`).join('\n')
+      : '';
+    const asks=[
+      'your current trade pricelist (ex-VAT), including all sparkling cuvees and any magnum / large formats',
+      isDist?'the list of English sparkling producers you represent and their available SKUs':'minimum order quantity, case configuration and any volume / mixed-case discounts',
+      'payment terms for a new account and available credit terms',
+      'delivery options, lead times and free-delivery thresholds for central London (W1)',
+      'relevant certifications (AWRS, organic / vegan, sustainability) and current stock availability'
+    ];
+    if(!isDist)asks.splice(1,0,'minimum order quantity, case configuration and any volume / mixed-case discounts');
+    extra.forEach(e=>asks.push(e));
+    subj=`Hedonism Wines - trade pricelist & account enquiry (${s.name} sparkling)`;
+    body=`Dear ${s.name} team,\n\n`+
+      `I am a buyer at Hedonism Wines, the fine-wine retailer in Mayfair, London. We are expanding our English sparkling selection and would like to open a trade account ${isDist?'to access the English sparkling estates in your portfolio':'with your estate'}.`+wn+`\n\n`+
+      `Could you please send us:\n`+asks.map(a=>'  - '+a+';').join('\n')+`\n\n`+
+      `We would also welcome samples or a small trial case of your key sparkling wines so our team can assess them ahead of a larger order.\n\n`+
+      `We hold the appropriate UK licences for wholesale and retail. Please let me know what you need from us to set up the account.\n\n`+
+      `Thank you - I look forward to working together.\n\nKind regards,\n\n${name}\n${role}\nhedonism.co.uk | ${phone} | ${back}`;
+  } else {
+    const wn = relevant.length
+      ? `\n\nОсобенно интересуют позиции:\n`+relevant.map(w=>`  - ${w.producer} ${w.name} (${w.style}${w.vintage&&w.vintage!=='NV'?', '+w.vintage:''})`).join('\n')
+      : '';
+    const asks=[
+      'актуальный trade-прайс (ex-VAT), включая все игристые cuvée и форматы магнум / большие бутылки',
+      isDist?'список представленных английских виноделен и доступные SKU':'минимальный заказ, конфигурацию ящика и скидки за объём / mixed-case',
+      'условия оплаты для нового аккаунта и возможный кредит',
+      'варианты доставки, сроки и порог бесплатной доставки для центрального Лондона (W1)',
+      'сертификаты (AWRS, organic / vegan, sustainability) и наличие на складе'
+    ];
+    if(!isDist)asks.splice(1,0,'минимальный заказ, конфигурацию ящика и скидки за объём / mixed-case');
+    extra.forEach(e=>asks.push(e));
+    subj=`Hedonism Wines — запрос trade-прайса и открытие аккаунта (${s.name})`;
+    body=`Здравствуйте, команда ${s.name}!\n\n`+
+      `Я закупщик Hedonism Wines, fine-wine ретейлер в Mayfair, Лондон. Мы расширяем ассортимент английского игристого и хотели бы открыть trade-аккаунт ${isDist?'для доступа к английским виноделням из вашего портфеля':'у вашей винодельни'}.`+wn+`\n\n`+
+      `Просим прислать:\n`+asks.map(a=>'  - '+a+';').join('\n')+`\n\n`+
+      `Также будем рады образцам или небольшой пробной партии ключевых позиций для оценки перед крупным заказом.\n\n`+
+      `У нас есть все необходимые лицензии UK (опт и розница). Подскажите, что нужно с нашей стороны для открытия аккаунта.\n\n`+
+      `Спасибо, рассчитываем на сотрудничество.\n\nС уважением,\n\n${name}\n${role}\nhedonism.co.uk | ${phone} | ${back}`;
+  }
+  return {subj,body,to:s.trade_email||'',tel:s.phone||''};
+}
+
+function renderSelWines(){
+  const s=curSup(), box=$("#r-selwines");
+  const isDist=s&&s.type==='Distributor';
+  const rel=cart.map(id=>WINES.find(w=>w.id===id)).filter(w=>w&&(isDist||w.producer_id===s.id));
+  $("#r-wcount").textContent=cart.length?`(в письмо войдёт ${rel.length})`:'';
+  if(!cart.length){box.innerHTML='<span class="empty">Добавьте вина из «Каталога» или «Сравнения цен».</span>';return;}
+  box.innerHTML='';
+  cart.map(id=>WINES.find(w=>w.id===id)).filter(Boolean).forEach(w=>{
+    const used=isDist||w.producer_id===s.id;
+    const r=ce('div','w');
+    r.innerHTML=`<span style="${used?'':'opacity:.45'}">${esc(w.producer)} — ${esc(w.name)}${used?'':' · др. поставщик'}</span><span class="x" data-rm="${w.id}">✕</span>`;
+    box.appendChild(r);
+  });
+}
+function refresh(){
+  const {subj,body,to,tel}=letter(), s=curSup();
+  $("#r-preview").innerHTML=`<span class="subj">${esc(subj)}</span>${esc(body)}`;
+  $("#r-to").textContent=to||('через сайт '+host(s.website));
+  $("#r-tel").innerHTML=tel?('тел.: '+telLink(tel)):'';
+  const href=to?`mailto:${to}?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(body)}`:s.website;
+  const ob=$("#r-open");ob.href=href;ob.textContent=to?'✉ Открыть в почте':'🌐 Открыть сайт';
+  renderSelWines();
+}
+['#r-name','#r-role','#r-phone','#r-back','#r-extra'].forEach(id=>$(id).addEventListener('input',refresh));
+$("#r-supplier").addEventListener('change',refresh);
+$("#lang-seg").querySelectorAll('button').forEach(b=>b.onclick=()=>{lang=b.dataset.lang;$("#lang-seg").querySelectorAll('button').forEach(x=>x.classList.remove('on'));b.classList.add('on');refresh();});
+$("#r-copy").onclick=()=>{const {subj,body}=letter();navigator.clipboard.writeText(subj+'\n\n'+body).then(toast);};
+$("#r-clear").onclick=()=>{cart=[];syncCart();};
+
+function toast(msg){const t=$("#toast");if(msg&&typeof msg==='string')t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),1600);}
+
+/* ---- cart sync across views ---- */
+function syncCart(){
+  const b=$("#cart-badge");b.textContent=cart.length;b.style.display=cart.length?'inline-block':'none';
+  $$('.cart-btn').forEach(btn=>{
+    const on=inCart(btn.dataset.cart);
+    btn.classList.toggle('added',on);
+    if(btn.closest('#price-table'))btn.textContent=on?'✓':'＋';
+    else btn.textContent=on?'✓ В запросе':'＋ В запрос';
+  });
+  if($("#v-request").classList.contains('active'))renderSelWines();
+}
+
+/* ---- global click handling ---- */
+document.body.addEventListener('click',e=>{
+  const cb=e.target.closest('.cart-btn');
+  if(cb){
+    const id=cb.dataset.cart;
+    if(inCart(id)){cart=cart.filter(x=>x!==id);}
+    else{cart.push(id);pulseRequestTab();toast('Добавлено — см. вкладку «Запрос»');}
+    syncCart();
+    if($("#v-request").classList.contains('active'))refresh();
+    return;
+  }
+  const rm=e.target.closest('[data-rm]');
+  if(rm){cart=cart.filter(x=>x!==rm.dataset.rm);syncCart();refresh();return;}
+  const rq=e.target.closest('[data-req]');
+  if(rq){$("#r-supplier").value=rq.dataset.req;goto('request');refresh();return;}
+  const gs=e.target.closest('[data-go-supplier]');
+  if(gs){$("#s-type").value=byId(gs.dataset.goSupplier).type;renderSuppliers();goto('suppliers');return;}
+  const gv=e.target.closest('[data-go]');
+  if(gv){goto(gv.dataset.go);return;}
+});
+
+/* ---- nav ---- */
+function goto(v){
+  $$('#tabs button').forEach(x=>x.classList.remove('active'));
+  $$('.view').forEach(x=>x.classList.remove('active'));
+  $(`#tabs button[data-v="${v}"]`).classList.add('active');
+  $('#v-'+v).classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+$$('#tabs button').forEach(b=>b.onclick=()=>goto(b.dataset.v));
+
+/* ===== AI SCORING ENGINE ===== */
+const METRICS=[
+  {k:'demand',label:'Спрос/тренд'},
+  {k:'quality',label:'Качество/награды'},
+  {k:'margin',label:'Маржа'},
+  {k:'velocity',label:'Скорость'},
+  {k:'brand',label:'Бренд/история'},
+  {k:'exclusivity',label:'Эксклюзивность'}
+];
+const DEFAULT_W={demand:20,quality:20,margin:20,velocity:15,brand:15,exclusivity:10};
+let W={...DEFAULT_W};
+const BRAND={nyetimber:10,chapeldown:9,gusbourne:9,ridgeview:8.5,hambledon:8,camelvalley:7.5,hattingley:7.5,wiston:7,rathfinny:7,balfour:7};
+const clamp=(x,a=0,b=10)=>Math.max(a,Math.min(b,x));
+function leesMonths(s){
+  s=(s||'').toLowerCase();
+  if(s.includes('late-disgorged'))return 60;
+  const nums=(s.match(/\d+/g)||[]).map(Number);
+  if(!nums.length)return 24;
+  let n=Math.max(...nums);
+  if(s.includes('yr'))n*=12;
+  return n;
+}
+const priceTier=p=>p<34?'entry':p<50?'mid':p<=90?'premium':'prestige';
+function metricScores(w){
+  const rrp=w.retail_rrp_gbp, tier=priceTier(rrp), lm=leesMonths(w.lees_ageing);
+  const notes=((byId(w.producer_id)||{}).notes||'').toLowerCase();
+  const award=/award|winemaker of the year|producer of the year|trophy|iwsc|best|international/.test(notes);
+  const rec=REC.has(w.producer_id);
+  const blob=((w.description||'')+' '+(w.grapes||'')).toLowerCase();
+  const excl=/single-vineyard|single-site|prestige|limited|rare|collectible|trophy|top-tier|heart of the press|late-disgorged/.test(blob);
+  const isRose=/rose/i.test(w.style), isNV=w.vintage==='NV';
+  let quality = lm<18?4 : lm<30?6 : lm<48?8 : 9;
+  if(award)quality+=1.5; if(tier==='prestige')quality+=0.5;
+  const brand = BRAND[w.producer_id]||6;
+  let demand = 6 + (isNV&&!isRose?1.5:0) + (isRose?1:0) + (/demi/i.test(w.style)?-1:0) + (rec?1.5:0) + (brand>=9?0.5:0);
+  const cash=rrp*0.28;
+  const margin = cash<10?4 : cash<15?6 : cash<25?8 : 9;
+  let velocity = ({entry:8.5,mid:8,premium:6.5,prestige:5})[tier] + (isRose?0.5:0) + (rec?0.5:0);
+  let exclusivity = ({entry:3,mid:5,premium:7,prestige:9})[tier] + (excl?2:0)
+    + (/100% chardonnay|blanc de blancs|blanc de noirs/.test(blob)?0.5:0) - (isNV&&tier==='entry'?1:0);
+  return {demand:clamp(demand),quality:clamp(quality),margin:clamp(margin),velocity:clamp(velocity),brand:clamp(brand),exclusivity:clamp(exclusivity)};
+}
+function computeScore(w){
+  const m=metricScores(w);
+  const sw=METRICS.reduce((a,{k})=>a+W[k],0)||1;
+  const acc=METRICS.reduce((a,{k})=>a+m[k]*W[k],0);
+  const total=Math.round(acc/sw*10);
+  const band=total>=78?'buy':total>=60?'consider':'low';
+  return {metrics:m,total,band};
+}
+const BAND_LABEL={buy:'Закупить',consider:'Рассмотреть',low:'Низкий приоритет'};
+function scoreChip(w){const s=computeScore(w);return `<span class="scorechip ${s.band}" title="AI-скор закупки">Скор ${s.total}</span>`;}
+
+function updateWSum(){const sum=METRICS.reduce((a,{k})=>a+W[k],0);$("#w-sum").textContent=`(сумма ${sum}% — нормируется автоматически)`;}
+function renderWeights(){
+  const box=$("#weights");box.innerHTML='';
+  METRICS.forEach(({k,label})=>{
+    const d=ce('div','wctl');
+    d.innerHTML=`<div class="top"><span>${label}</span><b>${W[k]}%</b></div>
+      <input type="range" min="0" max="40" step="1" value="${W[k]}" data-w="${k}">`;
+    box.appendChild(d);
+  });
+  updateWSum();
+}
+$("#weights").addEventListener('input',e=>{
+  const r=e.target.closest('[data-w]');if(!r)return;
+  W[r.dataset.w]=+r.value;
+  r.closest('.wctl').querySelector('b').textContent=r.value+'%';
+  updateWSum();rescoreAll();
+});
+$("#w-reset-weights").onclick=()=>{W={...DEFAULT_W};renderWeights();rescoreAll();};
+
+function scoringCard(w,rank){
+  const s=computeScore(w);
+  const c=ce('div','card');
+  c.innerHTML=`
+    <div class="scard-head">
+      <div>
+        <div class="region">${esc(w.producer)} · ${esc(w.region)}${recStar(w.producer_id)}</div>
+        <h3 style="margin:2px 0 0">${esc(w.name)}</h3>
+        <div class="rank">#${rank} · ${esc(w.style)} · ${w.vintage}</div>
+      </div>
+      <div class="scard-score"><div class="big ${s.band}">${s.total}</div><div class="dec">${BAND_LABEL[s.band]}</div></div>
+    </div>
+    <div class="metrics">${METRICS.map(({k,label})=>{
+      const v=s.metrics[k];
+      return `<div class="mrow"><span>${label}</span><span class="mbar"><i style="width:${v*10}%"></i></span><span class="mval">${Math.round(v*10)/10}</span></div>`;
+    }).join('')}</div>
+    <div class="pricebox"><span class="v trade">≈ £${w.trade_estimate_gbp}</span><span class="l">trade&nbsp;≈</span>
+      <span class="rrp">RRP <b>£${w.retail_rrp_gbp}</b> <span class="conf ${w.price_confidence}">${w.price_confidence}</span></span></div>
+    <div class="btnrow"><button class="btn sm cart-btn ${inCart(w.id)?'added':''}" data-cart="${w.id}">${inCart(w.id)?'✓ В запросе':'＋ В запрос'}</button></div>`;
+  return c;
+}
+function renderScoring(){
+  const q=$("#sc-search").value.toLowerCase().trim(), band=$("#sc-band").value;
+  const list=WINES.map(w=>({w,s:computeScore(w)}))
+    .filter(({w,s})=>{
+      if(band&&s.band!==band)return false;
+      if(q&&!(`${w.name} ${w.producer} ${w.style}`.toLowerCase().includes(q)))return false;
+      return true;
+    }).sort((a,b)=>b.s.total-a.s.total);
+  const g=$("#scoring-grid");g.innerHTML='';
+  if(!list.length)g.innerHTML='<div class="emptystate">Нет позиций под текущий фильтр.</div>';
+  else list.forEach(({w},i)=>g.appendChild(scoringCard(w,i+1)));
+  $("#sc-count").textContent=`${list.length} из ${WINES.length}`;
+}
+['#sc-search','#sc-band'].forEach(id=>$(id).addEventListener('input',renderScoring));
+function rescoreAll(){renderScoring();renderPrices();renderWines();}
+
+/* ---- init ---- */
+renderWeights();renderWines();renderSuppliers();renderPrices();renderScoring();renderContacts();refresh();
+</script>
+</body>
+</html>
